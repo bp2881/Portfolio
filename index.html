@@ -12,7 +12,7 @@
 <link rel="icon" href="data:,">
 <link rel="icon" id="favicon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='14' fill='%23ff9933'/%3E%3C/svg%3E">
 <link rel="preload" href="assets/fonts/schibsted-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/css/styles.css">
+<link rel="stylesheet" href="assets/css/styles.css?v=5">
 <script>
   document.documentElement.classList.add('js');
   if (/[?&]slots\b/.test(location.search)) document.documentElement.classList.add('show-slots');
@@ -38,6 +38,7 @@
       <a href="#contests">Contests</a>
       <a href="#activity">Activity</a>
       <a href="#contact">Contact</a>
+      <a href="assets/resume/Pranav_Bairy_Resume.pdf" target="_blank" rel="noopener">Resume</a>
     </nav>
   </div>
 </header>
@@ -54,7 +55,9 @@
         <span class="ln" aria-hidden="true"><span style="--i:2">their own work.</span></span>
       </h1>
       <p class="lede">Computer science student in Hyderabad. This summer at ISRO NRSC I built a satellite image alignment pipeline that verifies its own output with a second, independent method.</p>
+      <p class="goal">B.Tech in Computer Science, class of 2027. Looking for software engineering roles.</p>
       <p class="hero-links">
+        <a class="resume" href="assets/resume/Pranav_Bairy_Resume.pdf" target="_blank" rel="noopener">View resume</a>
         <a class="lnk ext" href="https://github.com/bp2881">GitHub</a>
         <a class="lnk ext" href="https://linkedin.com/in/pranavbairy">LinkedIn</a>
         <a class="lnk" href="mailto:pranavbairy2@gmail.com">pranavbairy2@gmail.com</a>
@@ -62,6 +65,13 @@
     </div>
     <!-- Portrait: drop a black and white PNG with a transparent background at assets/img/portrait.png (about 800 x 1000). It sits on the bottom edge of this frame. -->
     <figure class="portrait"><img src="assets/img/portrait.png" alt="Pranav Bairy" data-slot="assets/img/portrait.png" data-keep></figure>
+  </div>
+</section>
+
+<section class="sec" id="education">
+  <div class="wrap sec-grid">
+    <div class="sec-head"><h2>Education</h2></div>
+    <div><h3>Vignan Institute of Technology and Science, Hyderabad</h3><p>B.Tech in Computer Science, 2023 to 2027. CGPA 8.5 / 10.</p></div>
   </div>
 </section>
 
@@ -131,54 +141,15 @@
     <div class="sec-head"><h2>Projects</h2><p>Four in depth, then the rest.</p></div>
     <div>
 
-      <article class="case" id="pluto" data-repo="PLUTO">
-        <header class="case-head">
-          <div class="case-row"><h3>PLUTO</h3><span class="case-n">1 of 4</span></div>
-          <p class="one">Catching low-rate DDoS attacks inside a P4 switch.</p>
-        </header>
-        <div class="prose">
-          <p>Low-rate DoS attacks send short, periodic bursts that slip under volume thresholds. PLUTO looks for them where the packets already are, on a P4 (BMv2) switch.</p>
-          <p>A window-based ML stage flags suspect windows, and time-limited per-flow state then filters the attacker. A tree-based ensemble (XGBoost, LightGBM, RandomForest) was trained offline and mapped onto match/action tables with encoded features so it fits the switch's limits. Entropy, variance and wavelet frequency features are computed in the data plane itself.</p>
-        </div>
-        <div class="viz" data-viz="pluto"></div>
-        <dl class="facts">
-          <div><dt>Data plane</dt><dd>Detection and mitigation both run on the switch, with per-flow state that expires.</dd></div>
-          <div><dt>Model</dt><dd>Trained offline, then encoded into match/action tables to respect hardware constraints.</dd></div>
-          <div><dt>Features</dt><dd>Entropy, variance and wavelet-transform frequency features, computed in the P4 pipeline.</dd></div>
-          <div><dt>Evaluation</dt><dd>Simulated in Mininet with iperf traffic, scored by an evaluation script that writes plots and a summary.</dd></div>
-        </dl>
-        <p class="stack">P4, BMv2, Mininet, Python, XGBoost, LightGBM, RandomForest</p>
-        <p class="links"><a class="lnk ext" href="https://github.com/bp2881/PLUTO">Source</a><span class="fog" data-push></span></p>
-      </article>
-
-      <article class="case" id="satharmogan" data-repo="SatHarmoGAN">
-        <header class="case-head">
-          <div class="case-row"><h3>SatHarmoGAN</h3><span class="case-n">2 of 4</span></div>
-          <p class="one">A GAN that predicts what a coarser satellite sensor would have recorded.</p>
-        </header>
-        <div class="prose">
-          <p>Sensors that observe the same ground disagree in resolution, band response and blur. SatHarmoGAN takes a finer-resolution patch and predicts what a coarser sensor would have recorded. It is harmonization, not super-resolution, and it works on top-of-atmosphere reflectance only.</p>
-          <p>The generator is a conditional residual U-Net with FiLM layers and a point spread function module. A multi-scale PatchGAN judges it, but the adversarial weight is kept small so the GAN acts as a regularizer next to reconstruction, spectral angle, SSIM, edge and physics losses.</p>
-        </div>
-        <div class="viz" data-viz="sat"></div>
-        <dl class="facts">
-          <div><dt>Sensors</dt><dd>LISS-4, LISS-3, Sentinel-2 L1C, Landsat 8 and 9. Any pair where the source is finer than the target.</dd></div>
-          <div><dt>Judged against</dt><dd>Nearest, bilinear, bicubic, area, Lanczos and Gaussian baselines and two ablations, on MAE, RMSE, PSNR, SSIM, SAM and ERGAS.</dd></div>
-          <div><dt>Inference</dt><dd>Large scenes are tiled with overlapping Hanning blending, so there are no seams.</dd></div>
-          <div><dt>Reproducible</dt><dd>Each run writes a timestamped folder with its config, environment, checkpoints and metrics.</dd></div>
-        </dl>
-        <p class="stack">PyTorch, NumPy, SciPy, scikit-image, rasterio</p>
-        <p class="links"><a class="lnk ext" href="https://github.com/bp2881/SatHarmoGAN">Source</a><span class="fog" data-push></span></p>
-      </article>
-
       <article class="case" id="yag" data-repo="yag">
         <header class="case-head">
-          <div class="case-row"><h3>YAG</h3><span class="case-n">3 of 4</span></div>
+          <div class="case-row"><h3>YAG</h3><span class="case-n">1 of 4</span></div>
           <p class="one">A Git-style version control system in C++17 that checks its own history.</p>
+          <p class="result">Best Innovation Project Award. SHA-256 verified transfers, same commit IDs on Linux and Windows.</p>
+          <p class="stack">C++17, CMake, OpenSSH</p>
         </header>
         <div class="prose">
           <p>YAG keeps local history and syncs to a central repository over SSH and SCP, so the server needs nothing installed. It runs on Linux and Windows and produces the same commit IDs on both.</p>
-          <p>It was built to check itself. Every transfer is verified with SHA-256 and retried up to three times, a push is skipped when branch heads already match, and <code class="mono">yag doctor</code> re-walks the history and re-hashes every object.</p>
         </div>
         <div class="viz" data-viz="yag"></div>
         <dl class="facts">
@@ -191,18 +162,18 @@
           <p><b><a class="lnk" data-link="csiPost">Best Innovation Project Award</a>.</b> Presented by the CSI Hyderabad Chapter for YAG.</p>
           <figure><button type="button" class="zoomable" data-zoom data-caption="Receiving the Best Innovation Project Award from the CSI Hyderabad Chapter." aria-label="Enlarge award photo"><img src="assets/img/csi-award.jpg" alt="Receiving the Best Innovation Project Award on stage" data-slot="assets/img/csi-award.jpg"></button></figure>
         </div>
-        <p class="stack">C++17, CMake, OpenSSH</p>
         <p class="links"><a class="lnk ext" href="https://github.com/bp2881/yag">Source</a><span class="fog" data-push></span></p>
       </article>
 
       <article class="case" id="home-stream" data-repo="home-stream">
         <header class="case-head">
-          <div class="case-row"><h3>home-stream</h3><span class="case-n">4 of 4</span></div>
+          <div class="case-row"><h3>home-stream</h3><span class="case-n">2 of 4</span></div>
           <p class="one">A video server where Python never touches the bytes.</p>
+          <p class="result">110 MB/s on a 1 Gbps network, 5x faster than pure Flask.</p>
+          <p class="stack">Python, Flask, Nginx, ffmpeg</p>
         </header>
         <div class="prose">
           <p>A home video server has to serve big files to a phone or a TV without stalling. home-stream is a Flask app behind Nginx that answers HTTP range requests with 206 Partial Content. Flask only decides who may read which file. It replies with X-Accel-Redirect, and Nginx sends the bytes with kernel sendfile.</p>
-          <p>New files arrive in whatever codec they came in. A background pipeline inspects each one with ffprobe and picks a fast remux when the streams are compatible or a full re-encode when they are not. A lock-guarded queue stops the same file being converted twice, and a polling watcher updates a thread-safe index without a restart.</p>
         </div>
         <div class="viz" data-viz="stream"></div>
         <dl class="facts">
@@ -211,8 +182,47 @@
           <div><dt>Concurrency</dt><dd>A lock-guarded work queue and an RLock-guarded in-memory media index.</dd></div>
           <div><dt>Discovery</dt><dd>A polling file watcher indexes new media automatically.</dd></div>
         </dl>
-        <p class="stack">Python, Flask, Nginx, ffmpeg</p>
         <p class="links"><a class="lnk ext" href="https://github.com/bp2881/home-stream">Source</a><span class="fog" data-push></span></p>
+      </article>
+
+      <article class="case" id="pluto" data-repo="PLUTO">
+        <header class="case-head">
+          <div class="case-row"><h3>PLUTO</h3><span class="case-n">3 of 4</span></div>
+          <p class="one">Catching low-rate DDoS attacks inside a P4 switch.</p>
+          <p class="result">97% F1-score with under 12 ms mitigation latency.</p>
+          <p class="stack">P4, BMv2, Mininet, Python, XGBoost, LightGBM, RandomForest</p>
+        </header>
+        <div class="prose">
+          <p>Low-rate DoS attacks send short, periodic bursts that slip under volume thresholds. PLUTO looks for them where the packets already are, on a P4 (BMv2) switch.</p>
+        </div>
+        <div class="viz" data-viz="pluto"></div>
+        <dl class="facts">
+          <div><dt>Data plane</dt><dd>Detection and mitigation both run on the switch, with per-flow state that expires.</dd></div>
+          <div><dt>Model</dt><dd>Trained offline, then encoded into match/action tables to respect hardware constraints.</dd></div>
+          <div><dt>Features</dt><dd>Entropy, variance and wavelet-transform frequency features, computed in the P4 pipeline.</dd></div>
+          <div><dt>Evaluation</dt><dd>Simulated in Mininet with iperf traffic, scored by an evaluation script that writes plots and a summary.</dd></div>
+        </dl>
+        <p class="links"><a class="lnk ext" href="https://github.com/bp2881/PLUTO">Source</a><span class="fog" data-push></span></p>
+      </article>
+
+      <article class="case" id="satharmogan" data-repo="SatHarmoGAN">
+        <header class="case-head">
+          <div class="case-row"><h3>SatHarmoGAN</h3><span class="case-n">4 of 4</span></div>
+          <p class="one">A GAN that predicts what a coarser satellite sensor would have recorded.</p>
+          <p class="result">Evaluated against six baselines on six image quality metrics.</p>
+          <p class="stack">PyTorch, NumPy, SciPy, scikit-image, rasterio</p>
+        </header>
+        <div class="prose">
+          <p>Sensors that observe the same ground disagree in resolution, band response and blur. SatHarmoGAN takes a finer-resolution patch and predicts what a coarser sensor would have recorded. It is harmonization, not super-resolution, and it works on top-of-atmosphere reflectance only.</p>
+        </div>
+        <div class="viz" data-viz="sat"></div>
+        <dl class="facts">
+          <div><dt>Sensors</dt><dd>LISS-4, LISS-3, Sentinel-2 L1C, Landsat 8 and 9. Any pair where the source is finer than the target.</dd></div>
+          <div><dt>Judged against</dt><dd>Nearest, bilinear, bicubic, area, Lanczos and Gaussian baselines and two ablations, on MAE, RMSE, PSNR, SSIM, SAM and ERGAS.</dd></div>
+          <div><dt>Inference</dt><dd>Large scenes are tiled with overlapping Hanning blending, so there are no seams.</dd></div>
+          <div><dt>Reproducible</dt><dd>Each run writes a timestamped folder with its config, environment, checkpoints and metrics.</dd></div>
+        </dl>
+        <p class="links"><a class="lnk ext" href="https://github.com/bp2881/SatHarmoGAN">Source</a><span class="fog" data-push></span></p>
       </article>
 
       <div class="more">
@@ -220,7 +230,6 @@
         <ul class="also">
           <li data-repo="RemoteSync"><h4>RemoteSync</h4><div><p>Bi-directional file sync for a D-Link router, built by reverse engineering its web interface. Headless Chrome solves the router's HMAC-MD5 login once and hands over a session token. Everything after that is direct HTTP against the undocumented REST API. It is additive only and never deletes a file.</p><p class="m"><a class="lnk ext" href="https://github.com/bp2881/RemoteSync">Source</a> <span class="fog" data-push></span></p></div></li>
           <li data-repo="for_better_tomorrow"><h4>For Better Tomorrow</h4><div><p>A Flask app that turns weight, height, age and training days into diet and workout plans through Gemini agents built with Google's Agent Development Kit. It adds streaks, reminders and on-page workout timers.</p><p class="m"><a class="lnk ext" href="https://github.com/bp2881/for_better_tomorrow">Source</a> <span class="fog" data-push></span></p></div></li>
-          <li data-repo="VIKSHAN"><h4>VIKSHAN</h4><div><p>Vision-based Image Keypoint Shift and Homogeneity ANalysis, in Python.</p><p class="m"><a class="lnk ext" href="https://github.com/bp2881/VIKSHAN">Source</a> <span class="fog" data-push></span></p></div></li>
         </ul>
       </div>
 
@@ -237,6 +246,7 @@
   <div class="wrap sec-grid">
     <div class="sec-head"><h2>Contests</h2><p>Competitive programming, live from the contest sites.</p></div>
     <div>
+      <p class="solved" id="solved-total"></p>
       <div class="plats" id="plats"></div>
       <div class="ledger">
         <h4>Contests entered</h4>
@@ -265,7 +275,6 @@
         <li><h4>Hackathon organizer</h4><div><p>Coordinated HackVibe and VHack 2.0 with more than 500 participants.</p></div></li>
       </ul>
       <div class="beyond-two">
-        <div><h4>Education</h4><p>B.Tech in Computer Science, Vignan Institute of Technology and Science, Hyderabad. 2023 to 2027. CGPA 8.5.</p></div>
         <div><h4>Certifications</h4><ul><li><a class="lnk" data-link="certSupervisedML">Supervised Machine Learning, Stanford and DeepLearning.AI</a></li><li><a class="lnk" data-link="certDAA">Design and Analysis of Algorithms, NPTEL</a></li><li><a class="lnk" data-link="certDSA">Data Structures and Algorithms in Python, NPTEL</a></li></ul></div>
       </div>
     </div>
@@ -276,7 +285,7 @@
 
 <footer class="foot" id="contact">
   <div class="wrap">
-    <h2>Hiring for machine learning or software? Write to me.</h2>
+    <h2>Hiring for software engineering or machine learning? Write to me.</h2>
     <a class="mail" href="mailto:pranavbairy2@gmail.com">pranavbairy2@gmail.com</a>
     <p class="foot-links">
       <a class="lnk ext" href="https://github.com/bp2881">GitHub</a>
@@ -284,6 +293,7 @@
       <a class="lnk ext" href="https://leetcode.com/u/pranavbairy2/">LeetCode</a>
       <a class="lnk ext" href="https://codeforces.com/profile/pranavbairy">Codeforces</a>
       <a class="lnk ext" href="https://www.codechef.com/users/bp28">CodeChef</a>
+      <a class="lnk ext" href="https://atcoder.jp/users/bp2881">AtCoder</a>
     </p>
     <small id="stamp"></small>
   </div>
@@ -302,6 +312,6 @@
 <script src="assets/data/manual.js"></script>
 <script src="assets/data/links.js"></script>
 <script src="assets/js/visuals.js"></script>
-<script src="assets/js/app.js"></script>
+<script src="assets/js/app.js?v=5"></script>
 </body>
 </html>

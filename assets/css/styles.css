@@ -358,3 +358,17 @@ figure.fig figcaption{margin-top:10px;font-size:.85rem;color:var(--fog);max-widt
   *,*::before,*::after{animation-duration:.001ms!important;animation-delay:0ms!important;transition-duration:.001ms!important;transition-delay:0ms!important}
   .js .ln>span{transform:none}
 }
+
+/* hero goal, resume, project summaries, contests */
+.goal{margin-top:16px;color:var(--paper);font-weight:600}
+.resume{background:var(--saffron);color:#0a0e15;padding:8px 18px;border-radius:var(--r);font-weight:600}
+.hero-links{align-items:center}
+.result{margin-top:14px;color:var(--paper);font-weight:600}
+.case-head .stack{margin-top:8px}
+#education{scroll-margin-top:80px}
+.solved{margin-bottom:22px}
+.solved b{font-size:2rem;margin-right:6px;color:var(--paper)}
+.plats{grid-template-columns:repeat(4,minmax(0,1fr))}
+.plat:nth-child(n+3) .big{font-size:1.5rem}
+@media (max-width:1100px){.plats{grid-template-columns:repeat(2,minmax(0,1fr))}.plat:nth-child(3){padding-left:0;border-left:0}}
+@media (max-width:700px){.plats{grid-template-columns:minmax(0,1fr)}.plat,.plat+.plat{padding-left:0;border-left:0}}

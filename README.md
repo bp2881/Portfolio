@@ -43,7 +43,7 @@ Add `?slots` to the URL to see a dashed frame wherever any image is missing. Mis
 
 ## How live data works
 
-1. A daily job calls GitHub, LeetCode, Codeforces and CodeChef and writes one `snapshot` file. The job can be the Appwrite Function, a GitHub Action, or `tools/refresh_data.py` on your own computer.
+1. A daily job calls GitHub, LeetCode, Codeforces, CodeChef and AtCoder and writes one `snapshot` file. The job can be the Appwrite Function, a GitHub Action, or `tools/refresh_data.py` on your own computer.
 2. The page loads the baked `assets/data/snapshot.js` first. If Appwrite is configured it then fetches the newer file and re-renders the live parts: header status, contests, both activity grids, the repository list and the "last push" dates.
 3. If one source fails, that source keeps its last good data and is marked stale. The footer says so, including when the whole daily run has stopped for more than 36 hours.
 

@@ -3,7 +3,7 @@ good data is kept and marked stale, so the page can say so honestly."""
 import datetime as dt
 import os
 
-from sources import codechef, codeforces, github, leetcode
+from sources import atcoder, codechef, codeforces, github, leetcode
 
 
 def load_config(env=os.environ):
@@ -13,6 +13,7 @@ def load_config(env=os.environ):
         "leetcode_user": env.get("LEETCODE_USER", "pranavbairy2"),
         "codeforces_handle": env.get("CODEFORCES_HANDLE", "pranavbairy"),
         "codechef_handle": env.get("CODECHEF_HANDLE", "bp28"),
+        "atcoder_handle": env.get("ATCODER_HANDLE", "bp2881"),
         "solution_repos": [r.strip() for r in env.get("SOLUTION_REPOS", "").split(",") if r.strip()],
         "bucket_id": env.get("BUCKET_ID", "portfolio"),
         "file_id": env.get("SNAPSHOT_FILE_ID", "snapshot"),
@@ -24,6 +25,7 @@ def sources(cfg):
         "github": lambda: github.fetch(cfg["github_login"], cfg["gh_token"], cfg["solution_repos"]),
         "leetcode": lambda: leetcode.fetch(cfg["leetcode_user"]),
         "codeforces": lambda: codeforces.fetch(cfg["codeforces_handle"]),
+        "atcoder": lambda: atcoder.fetch(cfg["atcoder_handle"]),
         "codechef": lambda: codechef.fetch(cfg["codechef_handle"]),
     }
 

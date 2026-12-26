@@ -9,14 +9,15 @@
   const LINKS = window.__LINKS__ || {};
   let S = window.__SNAPSHOT__ || {};
 
-  const NAMES = { github: "GitHub", leetcode: "LeetCode", codeforces: "Codeforces", codechef: "CodeChef" };
+  const NAMES = { github: "GitHub", leetcode: "LeetCode", codeforces: "Codeforces", codechef: "CodeChef", atcoder: "AtCoder" };
   const URLS = {
     github: "https://github.com/bp2881",
     leetcode: "https://leetcode.com/u/pranavbairy2/",
     codeforces: "https://codeforces.com/profile/pranavbairy",
     codechef: "https://www.codechef.com/users/bp28",
+    atcoder: "https://atcoder.jp/users/bp2881",
   };
-  const CP = ["leetcode", "codeforces", "codechef"];
+  const CP = ["leetcode", "codeforces", "codechef", "atcoder"];
   const FEATURED = new Set(["SatHarmoGAN", "PLUTO", "yag", "home-stream", "RemoteSync", "for_better_tomorrow", "VIKSHAN", "bp2881"]);
 
   /* ---------- formatting ---------- */
@@ -119,6 +120,7 @@
     add("LeetCode", S.leetcode && S.leetcode.contests);
     add("Codeforces", S.codeforces && S.codeforces.contests);
     add("CodeChef", S.codechef && S.codechef.contests);
+    add("AtCoder", S.atcoder && S.atcoder.contests);
     (MANUAL.contests || []).forEach((m) => {
       if (!rows.some((r) => r.platform === m.platform && r.title === m.title))
         rows.push({ platform: m.platform, title: m.title, at: m.at, rank: m.rank, rating: m.rating, delta: m.delta != null ? m.delta : null, solved: m.solved, of: m.of, idx: 1e6 });
@@ -164,12 +166,6 @@
       parts.push(panel("leetcode", lead, cap, lines));
     } else parts.push(panel("leetcode", "", "", [], "Syncs on the next daily run."));
 
-    if (cf && cf.rating != null) {
-      const lines = [["Peak", num(cf.max_rating) + (cf.max_rank_title ? ", " + cf.max_rank_title : "")], ["Contests entered", num(cf.attended)]];
-      if (cf.solved_total != null) lines.push(["Solved", num(cf.solved_total)]);
-      parts.push(panel("codeforces", num(cf.rating), "rating" + (cf.rank_title ? ", " + cf.rank_title : ""), lines));
-    } else parts.push(panel("codeforces", "", "", [], "Rating, contests and solved count appear after the first sync."));
-
     if (cc && cc.rating != null) {
       const lines = [];
       if (cc.attended != null) lines.push(["Rated contests", num(cc.attended)]);
@@ -179,6 +175,19 @@
       if (cc.global_rank) lines.push(["Global rank", num(cc.global_rank)]);
       parts.push(panel("codechef", num(cc.rating), "rating" + (cc.stars ? ", " + cc.stars + " star" : ""), lines));
     } else parts.push(panel("codechef", "", "", [], "Syncs on the next daily run."));
+    if (cf && cf.rating != null) {
+      const lines = [["Peak", num(cf.max_rating) + (cf.max_rank_title ? ", " + cf.max_rank_title : "")], ["Contests entered", num(cf.attended)]];
+      if (cf.solved_total != null) lines.push(["Solved", num(cf.solved_total)]);
+      parts.push(panel("codeforces", num(cf.rating), "rating" + (cf.rank_title ? ", " + cf.rank_title : ""), lines));
+    } else parts.push(panel("codeforces", "", "", [], "Rating, contests and solved count appear after the first sync."));
+
+
+    const ac = S.atcoder;
+    if (ac && ac.attended) parts.push(panel("atcoder", num(ac.rating), "rating", [["Peak", num(ac.max_rating)], ["Contests entered", num(ac.attended)]]));
+    else parts.push(panel("atcoder", "", "", [], "No contests yet. Results will appear here after the first one."));
+
+    const total = [lc, cf, cc].reduce((n, p) => n + ((p && p.solved_total) || 0), 0);
+    $("#solved-total").innerHTML = total ? "<b>" + num(total) + "</b> problems solved across LeetCode, CodeChef and Codeforces" : "";
 
     const host = $("#plats");
     host.className = "plats";
@@ -203,7 +212,7 @@
 
   /* ---------- activity: one grid for GitHub, one for all contest sites ---------- */
   const isoDay = (d) => d.toISOString().slice(0, 10);
-  const LABEL = { leetcode: "LeetCode", codeforces: "Codeforces", codechef: "CodeChef", solutions: "GitHub solutions" };
+  const LABEL = { leetcode: "LeetCode", codeforces: "Codeforces", codechef: "CodeChef", atcoder: "AtCoder", solutions: "GitHub solutions" };
   function calMarkup(days, label) {
     const first = days.length ? new Date(days[0].d + "T00:00:00Z").getUTCDay() : 0;
     const cells = [];
